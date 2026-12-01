@@ -1,0 +1,10 @@
+{
+  "edicionTabla": "TFC gen4.9 quinta (20261027)",
+  "medicamento": {
+    "codigo": "686341000167108",
+    "drugUuid": "e8265115-66d3-459c-852e-b9963b2e38eb",
+    "forma": "385268001",
+    "via": "26643006",
+    "nombreVia": "oral"
+  }
+}
