@@ -8,7 +8,7 @@ Para armar las imágenes, el Dockerfile de Odoo recibe los cinco directorios de 
 
 El despliegue de Odoo usa `compose.farmacia.yml`. Instalar `hcsba_farmacia` sin datos de demostración durante una pausa de Odoo, con respaldo verificado de PostgreSQL y del filestore. El proxy público conserva el acceso web y la API FHIR de Farmacia se consume por la red interna.
 
-Publicar [la extensión clínica](extension-clinical.json) en las configuraciones de Consulta por defecto y por programa. Resolver sus unidades con el catálogo OpenMRS del entorno. El acceso inicial requiere el privilegio `app:clinical:recetaSnreTab`.
+Publicar [la extensión clínica](extension-clinical.json) en las configuraciones de Consulta por defecto y por programa. Resolver sus unidades con el catálogo OpenMRS del entorno. Empaquetar los dos JSON resultantes con `Dockerfile.config` sobre la imagen de configuración vigente para conservar la pestaña al recrear el servicio. El acceso inicial requiere el privilegio `app:clinical:recetaSnreTab`.
 
 El mediador requiere una cuenta OpenMRS de lectura, una clave FHIR del grupo Técnico de farmacia y un directorio privado persistente para el cursor. Aplicar `marcar` antes de la primera activación. Supervisar la cola y rotar la clave de Odoo antes de su vencimiento.
 
