@@ -1,0 +1,4 @@
+ARG ODOO_BASE=hcsba/odoo20-lopior:6947f99
+FROM ${ODOO_BASE}
+COPY --from=lopior_addons --chown=odoo:odoo / /opt/hcsba-farmacia/addons/
+COPY --chown=odoo:odoo hcsba_farmacia /opt/hcsba-farmacia/addons/hcsba_farmacia

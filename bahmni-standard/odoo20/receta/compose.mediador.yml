@@ -1,0 +1,21 @@
+services:
+  recetas:
+    image: ${MEDIADOR_RECETAS_IMAGE:?configure la imagen versionada del mediador}
+    restart: unless-stopped
+    init: true
+    env_file: ${MEDIADOR_RECETAS_ENV:?configure el archivo privado del mediador}
+    volumes:
+      - ${MEDIADOR_RECETAS_STATE:?configure el directorio privado de estado}:/estado
+    networks: [clinical, erp]
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: "3"
+networks:
+  clinical:
+    external: true
+    name: bahmni-standard_default
+  erp:
+    external: true
+    name: hcsba-odoo20_erp

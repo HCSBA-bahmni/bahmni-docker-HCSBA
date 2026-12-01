@@ -1,0 +1,12 @@
+services:
+  odoo:
+    image: ${ODOO20_FARMACIA_IMAGE:?configure la imagen versionada de Farmacia}
+    command:
+      - odoo
+      - -d
+      - odoo
+      - --no-database-list
+      - --db-filter=^odoo$$
+      - --max-cron-threads=0
+      - --proxy-mode
+      - --addons-path=/opt/bahmni-erp/bahmni-addons,/opt/bahmni-erp/bahmni-addons/community_modules,/opt/hcsba-farmacia/addons

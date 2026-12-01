@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="recetas_list_hcsba" model="ir.ui.view">
+        <field name="name">far.receta.list.hcsba</field>
+        <field name="model">far.receta</field>
+        <field name="inherit_id" ref="hospital_farmacia.view_far_receta_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="/list" position="attributes">
+                <attribute name="class" add="o_hcsba_farmacia" separator=" "/>
+            </xpath>
+        </field>
+    </record>
+    <record id="recetas_form_hcsba" model="ir.ui.view">
+        <field name="name">far.receta.form.hcsba</field>
+        <field name="model">far.receta</field>
+        <field name="inherit_id" ref="hospital_farmacia.view_far_receta_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="/form" position="attributes">
+                <attribute name="class" add="o_hcsba_farmacia" separator=" "/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,30 @@
+.o_hcsba_farmacia {
+    --hcsba-pharmacy-ink: #123744;
+    --hcsba-pharmacy-accent: #006a88;
+    --hcsba-pharmacy-surface: #f3f7f8;
+    --hcsba-pharmacy-border: #cbdde2;
+
+    .o_list_table > thead,
+    .o_form_statusbar {
+        background: var(--hcsba-pharmacy-surface);
+        color: var(--hcsba-pharmacy-ink);
+        border-block-end: 1px solid var(--hcsba-pharmacy-border);
+    }
+
+    .o_form_sheet {
+        border-block-start: 4px solid var(--hcsba-pharmacy-accent);
+        border-radius: .75rem;
+    }
+
+    .btn-primary {
+        --btn-bg: var(--hcsba-pharmacy-accent);
+        --btn-border-color: var(--hcsba-pharmacy-accent);
+        background-color: var(--hcsba-pharmacy-accent);
+        border-color: var(--hcsba-pharmacy-accent);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--hcsba-pharmacy-accent);
+        outline-offset: 2px;
+    }
+}

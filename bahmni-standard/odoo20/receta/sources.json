@@ -1,0 +1,19 @@
+{
+  "next": {
+    "repository": "Lopior2/snre-receta-bahmni",
+    "revision": "b9b882b",
+    "package": "@lopior2/snre-receta@0.4.0",
+    "archiveSha256": "c892f5576bcbe27e6d4dbae56739e5c77af3da8bc51d57c06fe7395c5299ac03"
+  },
+  "odoo": {
+    "Lopior2/odoo-hospital-base": "a75a254fc42a29a86241ffa3ef7aac0742a362ca",
+    "Lopior2/odoo-hospital-fhir": "83368529f9bf40fffb540706293ba77cef894306",
+    "Lopior2/odoo-bodega": "2e97d209e5ecd254016a37e111ec7a104c05cce3",
+    "Lopior2/odoo-farmacia": "84e005987bc10cd29c93eaa33a9963611a4acb88",
+    "Lopior2/odoo-farmacia-fhir": "25fea1a3638c83b4fd72170ae039a259ad18b5cb"
+  },
+  "mediator": {
+    "repository": "Lopior2/mediador-recetas",
+    "revision": "622b194"
+  }
+}

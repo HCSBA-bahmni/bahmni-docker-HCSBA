@@ -1,0 +1,7 @@
+FROM node:24-alpine
+WORKDIR /app
+COPY --from=lopior_mediador --chown=node:node / /app
+COPY --chown=node:node alcance-openmrs.mjs /app/hcsba/alcance-openmrs.mjs
+USER node
+ENTRYPOINT ["node", "--import", "./hcsba/alcance-openmrs.mjs", "src/index.js"]
+CMD ["vigilar"]

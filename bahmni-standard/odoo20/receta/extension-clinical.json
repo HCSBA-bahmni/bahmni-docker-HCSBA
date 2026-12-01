@@ -1,0 +1,9 @@
+{
+  "id": "bahmni.clinical.consultation.recetaSnre",
+  "label": "Receta",
+  "url": "receta-snre",
+  "order": 19,
+  "extensionPointId": "org.bahmni.clinical.consultation.board",
+  "type": "link",
+  "requiredPrivilege": "app:clinical:recetaSnreTab"
+}
