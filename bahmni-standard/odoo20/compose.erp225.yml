@@ -1,0 +1,18 @@
+services:
+  proxy:
+    ports:
+      - "${ODOO20_ERP_BIND_IP:?configure la IP del ERP}:8069:8443"
+    volumes:
+      - ./nginx.erp225.conf:/etc/nginx/conf.d/erp225.conf:ro
+      - ${ODOO20_ERP_TLS_CERT:?configure el certificado del ERP}:/run/tls/cert.pem:ro
+      - ${ODOO20_ERP_TLS_KEY:?configure la clave TLS del ERP}:/run/tls/key.pem:ro
+    networks:
+      erp: {}
+      loopback: {}
+      bahmni_proxy:
+        aliases: [hcsba-odoo20-erp]
+
+networks:
+  bahmni_proxy:
+    external: true
+    name: ${ODOO20_BAHMNI_NETWORK:-bahmni-standard_default}

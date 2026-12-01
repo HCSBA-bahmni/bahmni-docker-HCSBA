@@ -28,3 +28,11 @@ El proxy publica `http://127.0.0.1:18069/web/login` en el host. Para administrac
 El paquete instala el receptor REST Bahmni. La conexión automática a OpenMRS requiere configurar Odoo Connect en una ventana coordinada. El piloto local probó el conector [de Lopior en `8f060d7`](https://github.com/Lopior2/openerp-atomfeed-service-odoo19/tree/8f060d7254668a68c06193f49f984fba89f17b2e) en modo REST y con una sola tarea de encuentros sintéticos. Antes de habilitar un consumidor en un ambiente compartido, verificar su cuenta técnica, catálogo, cursor inicial y cuáles eventos le corresponden. El cron de Odoo se deja deshabilitado en esta receta.
 
 Un cambio desde Odoo 16 requiere una migración de datos y validaciones específicas de catálogo, stock, caja y facturación. La configuración fiscal de cada instalación se completa después de instalar la base.
+
+## Corte de desarrollo HCSBA .225
+
+El corte conserva el puerto 8069 con HTTPS en la IP de desarrollo y dirige el virtual host ERP de Bahmni al nuevo proxy. La base PostgreSQL, el filestore y la imagen anteriores quedan disponibles para reversión. El perfil `odoo16-rollback` reserva los servicios anteriores para una recuperación explícita.
+
+`catalogo-odoo16.sql` exporta los productos identificados por UUID e `importar-catalogo.py` los traslada por el ORM de Odoo 20. El proceso preserva el código, el precio, la categoría y la unidad. Las tres plantillas de demostración de punto de venta sin UUID quedan en el respaldo. La receta exige productos con la unidad estándar y variantes únicas, condiciones observadas en este entorno.
+
+Antes de utilizar `corte-erp225.py`, preparar un `pg_dump` y un respaldo de filestore verificados, ejecutar la importación en modo de prueba, aplicar el traslado y revisar los conteos. El script recibe `--bahmni`, `--backup` y `--ca`. `prepare` valida Compose, nginx y Apache. `apply` cambia el ERP y verifica ambos accesos y la salud de Next.js. `rollback` restaura las configuraciones respaldadas y vuelve a iniciar el proyecto anterior si se necesita revertir el cambio.
