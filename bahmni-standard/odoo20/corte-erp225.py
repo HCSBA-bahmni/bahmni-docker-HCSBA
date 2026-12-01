@@ -105,6 +105,8 @@ def main():
     for service in ('odoo', 'odoodb', 'odoo-connect'):
         pattern = rf'(?m)^(  {re.escape(service)}:\n    profiles:)[^\n]+$'
         disabled, count = re.subn(pattern, r'\1 ["odoo16-rollback"]', disabled)
+        if not count and service == 'odoo-connect' and not re.search(r'(?m)^  odoo-connect:', disabled):
+            continue
         if count != 1:
             raise ValueError(f'No se encontró el perfil anterior de {service}')
 
