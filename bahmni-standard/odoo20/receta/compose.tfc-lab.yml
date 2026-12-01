@@ -1,0 +1,37 @@
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.11.1@sha256:cf3edd6518b0159d50c0f932f6cacd63930db01e1fb740499eca477543d42b34
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: "${TFC_ES_JAVA_OPTS:--Xms4g -Xmx4g}"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:9200/_cluster/health | grep -qE '\"status\":\"(green|yellow)\"'"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 40s
+    volumes:
+      - tfc-index:/usr/share/elasticsearch/data
+
+  snowstorm:
+    image: snomedinternational/snowstorm:10.11.2@sha256:d9dafbecde68c36e9fa2d2906f16a4f808cf87b573356c0341ea03815f5db774
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    entrypoint:
+      - java
+      - "${TFC_SNOWSTORM_XMS:--Xms2g}"
+      - "${TFC_SNOWSTORM_XMX:--Xmx4g}"
+      - --add-opens
+      - java.base/java.lang=ALL-UNNAMED
+      - --add-opens=java.base/java.util=ALL-UNNAMED
+      - -cp
+      - "@/app/jib-classpath-file"
+      - org.snomed.snowstorm.SnowstormApplication
+      - --elasticsearch.urls=http://elasticsearch:9200
+    ports:
+      - "127.0.0.1:${TFC_LAB_PORT:-18091}:8080"
+
+volumes:
+  tfc-index:

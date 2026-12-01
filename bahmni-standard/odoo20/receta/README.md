@@ -25,4 +25,14 @@ El diccionario de OpenMRS debe incluir [Receta SNRE, número](metadata/concepts/
 
 El piloto resuelve la clasificación del medicamento aprobado con la tabla del paquete. Para habilitar la búsqueda o la importación general de TFC, se requiere el RF2 autorizado y un servicio terminológico FHIR de la misma edición.
 
+### Laboratorio del catálogo completo
+
+Levantar Snowstorm completo con `docker compose -p hcsba-tfc-lab -f compose.tfc-lab.yml up -d` desde este directorio. La API atiende en `http://127.0.0.1:18091/fhir` por defecto. El índice queda en el volumen del proyecto y la API de Elasticsearch sólo es accesible dentro de su red. Este laboratorio no usa OpenMRS ni publica rutas en el proxy del HIS.
+
+Comprobar el arranque con `GET /fhir/metadata` y el encabezado `Accept: application/fhir+json`. El `CapabilityStatement` debe declarar FHIR R4, `CodeSystem/$lookup` y `ValueSet/$expand`. Para una prueba de arranque sin datos, se puede reducir la memoria mediante `TFC_ES_JAVA_OPTS`, `TFC_SNOWSTORM_XMS` y `TFC_SNOWSTORM_XMX`. Usar las asignaciones predeterminadas para preparar la primera carga de RF2.
+
+Solicitar al Centro Nacional de Publicación la TFC 4.9 del 27 de octubre de 2026, el manifiesto o hash de entrega y las ediciones de SNOMED CT de las que depende. Si se recibe otra edición, regenerar y verificar su tabla desde el mismo RF2 en lugar de reutilizar la del piloto. Mantener los archivos e índices fuera de Git. Seguir el procedimiento de Snowstorm para cargar extensiones con la fecha de dependencia declarada en el RF2. Cargar también la edición española de apoyo que corresponde a esa instalación. [Canal MINSAL para solicitar RF2](https://github.com/Minsal-CL/eis/blob/main/input/pagecontent/terminologias.md#snomed-ct) · [Importación de extensiones en Snowstorm](https://github.com/IHTSDO/snowstorm/blob/master/docs/updating-snomed-and-extensions.md)
+
+Antes de conectar el laboratorio a una instancia de Receta, comprobar `CodeSystem/$lookup` con el código piloto y la versión explícita, y `ValueSet/$expand` para los conjuntos de medicamentos clínicos y productos comerciales de esa edición. Comparar el código, la forma y la clasificación esperados con la tabla regenerada. El vínculo de cada Drug de HCSBA sigue requiriendo verificar ingrediente, concentración y presentación.
+
 Para desactivar el flujo, quitar la extensión de las dos configuraciones, volver a la imagen Next anterior y detener el mediador. Mantener Odoo en una imagen con los módulos ya instalados mientras se conserven sus datos. Una reversión de PostgreSQL desde el respaldo de corte requiere reconciliar las escrituras posteriores.
