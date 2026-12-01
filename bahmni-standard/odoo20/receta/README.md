@@ -25,6 +25,10 @@ El diccionario de OpenMRS debe incluir [Receta SNRE, número](metadata/concepts/
 
 El piloto resuelve la clasificación del medicamento aprobado con la tabla del paquete. Para habilitar la búsqueda o la importación general de TFC, se requiere el RF2 autorizado y un servicio terminológico FHIR de la misma edición.
 
+En desarrollo HCSBA se puede probar el vínculo en línea con la edición TFC del 8 de abril de 2026 que publica Snowstorm en `.207`. Para habilitarlo, fijar `tfcEnLinea: true` junto a `tfcLocal` en ambas extensiones y pasar `TFC_SEARCH_ORIGIN=http://10.68.174.207:8080` a Next.js. El buscador del centro usa la versión FHIR `http://snomed.info/sct/1121951000167102/version/20260408` para el medicamento vinculado del piloto. El guardado conserva su Drug de OpenMRS. Se mantiene desactivada la importación automática.
+
+La edición de abril modela la condición de venta, el estado de prescripción y la comercialización mediante atributos que difieren de la edición de octubre. Cambiar la versión requiere validar el contrato contra el RF2 correspondiente. Para volver al piloto con la tabla local, retirar `tfcEnLinea` de ambas extensiones y la variable de Next.js.
+
 ### Laboratorio del catálogo completo
 
 Levantar Snowstorm completo con `docker compose -p hcsba-tfc-lab -f compose.tfc-lab.yml up -d` desde este directorio. La API atiende en `http://127.0.0.1:18091/fhir` por defecto. El índice queda en el volumen del proyecto y la API de Elasticsearch sólo es accesible dentro de su red. Este laboratorio no usa OpenMRS ni publica rutas en el proxy del HIS.
