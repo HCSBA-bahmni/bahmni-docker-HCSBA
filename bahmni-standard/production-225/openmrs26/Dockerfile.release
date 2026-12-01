@@ -1,0 +1,4 @@
+FROM hcsba/openmrs-26-lab:2.6.15-core-chile-90a431e
+RUN test -f /openmrs/data/modules/bahmni-ipd-1.2.0.omod && rm /openmrs/data/modules/bahmni-ipd-1.2.0.omod
+COPY eisidentity-0.3.0-hcsba.7.omod bahmni-ipd-1.1.1-hcsba.5.omod /openmrs/data/modules/
+RUN sed -i 's/curl -sL /curl --silent --show-error --max-time 120 --retry 5 --retry-connrefused /' /openmrs/startup.sh

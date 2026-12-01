@@ -1,0 +1,291 @@
+{
+  "revision": "openmrs26-dff4e93e62387842",
+  "archives": {
+    "candidata-openmrs-next.tar": "4779cfdd628229822cc78cea782797980c9c064df4fb5120aaa1b6e19d1052dc",
+    "modulos-openmrs26.tar": "9b45212fb0628c13486d7e7fac7f7896d71157078720b1c3e7aa0c5d0d419a46"
+  },
+  "images": [
+    {
+      "tag": "hcsba/openmrs-26-lab:pre-r10",
+      "id": "sha256:4dd04e07f31cb3402641779dd669a2484ac40e3846647f34189dd92d848f673b",
+      "platformDigest": "sha256:8cef0e892e1054b9d71854e37e6611791c96229a834ebf30b7e3ac5ac018f4d9",
+      "configDigest": "sha256:d473df4865d7aba98c0d89d9cd9555b33f84600240085d645505a2ef4831ed80"
+    },
+    {
+      "tag": "hcsba/bahmni-next-web:openmrs26-pre.2",
+      "id": "sha256:131199143e7c39f5ed09b69f4205dc2b9fb37bd41d48730e44725a12b28bc2cf",
+      "platformDigest": "sha256:48411ecc043d82cde6828f809e17a0b6d12abbb5858f236aad016861d8b10ad1",
+      "configDigest": "sha256:7ca91b26e5328b22ac99566bdee5f325c9c8fc9749157950901dacb60d32af98"
+    }
+  ],
+  "modules": {
+    "addresshierarchy": {
+      "filename": "addresshierarchy-2.21.0.omod",
+      "version": "2.21.0",
+      "sha256": "7753e815d7e7213d3353bf16ed040a74295a58e91502674271339c96ab0adb80"
+    },
+    "appframework": {
+      "filename": "appframework-2.17.0.omod",
+      "version": "2.17.0",
+      "sha256": "487c063a75c5de44f891aeeee07a666f5582ff6cde71b8debcc49989452d4ad0"
+    },
+    "appointments": {
+      "filename": "appointments-2.2.0.omod",
+      "version": "2.2.0",
+      "sha256": "1fc6307a571af752a98e324aa340999de1dc277704cb6109b49493061287658d"
+    },
+    "auditlog": {
+      "filename": "auditlog-2.0.0.omod",
+      "version": "2.0.0",
+      "sha256": "70dfc1d7018d505aec3d4cc8112ec8798d9ea1fd97f2ed01fbf42e893099d424"
+    },
+    "bacteriology": {
+      "filename": "bacteriology-1.3.0.omod",
+      "version": "1.3.0",
+      "sha256": "b3b2bc42c8ec7e47dbcf4d13101c5bbfb9f017f42ddf96b17320ec4109bab854"
+    },
+    "bahmnicommons": {
+      "filename": "bahmni-commons-2.1.0.omod",
+      "version": "2.1.0",
+      "sha256": "edc246e989ca1b003ae5a2aaa0bbf3f2bcf98df7f3117e00c02d74e3a6042e8d"
+    },
+    "bahmni-ipd": {
+      "filename": "bahmni-ipd-1.1.1-hcsba.5.omod",
+      "version": "1.1.1-hcsba.5",
+      "sha256": "5ee7b0d9551ab361333a51105a292fda12c813f7696e56283b6f4085bf1e789e"
+    },
+    "bahmni.ie.apps": {
+      "filename": "bahmni.ie.apps-1.5.0.omod",
+      "version": "1.5.0",
+      "sha256": "928257f5ad9011d5340806530f0f50bcd52af0996ece447b9bec5836781fc803"
+    },
+    "bahmnicore": {
+      "filename": "bahmnicore-3.0.1-chile-2.omod",
+      "version": "3.0.1-chile-2",
+      "sha256": "a7db491fb06a1131c23d84ab743d72220d9163f515625967e79dbecd463bae61"
+    },
+    "bedmanagement": {
+      "filename": "bedmanagement-6.0.0.omod",
+      "version": "6.0.0",
+      "sha256": "8c39e645deebaf3acc310fce5fcde495c48c757cbbcb53e3504b911db00d14de"
+    },
+    "calculation": {
+      "filename": "calculation-1.3.0.omod",
+      "version": "1.3.0",
+      "sha256": "6121bb24edf7dbfd025435106b9340ab273c82f57aec51f1216523a337ec0a73"
+    },
+    "communication": {
+      "filename": "communication-1.2.0.omod",
+      "version": "1.2.0",
+      "sha256": "a3b8facce6c2daa97c949f417c513cee7e535a1f98c7b6a39089f7c4d23e5fad"
+    },
+    "eisidentity": {
+      "filename": "eisidentity-0.3.0-hcsba.7.omod",
+      "version": "0.3.0-hcsba.7",
+      "sha256": "0dc81305d7c627b561a11e8c9797a2ea094260d3c3fc052d0f7bbc884eb2a0a6"
+    },
+    "elisFhirResultSupport": {
+      "filename": "elis-fhir-result-support-1.0.0.omod",
+      "version": "1.0.0",
+      "sha256": "c302db0911a4e81571ea519ebc569303711c08aa0edeeb30eee29eec4e843462"
+    },
+    "emrapi": {
+      "filename": "emrapi-2.3.0.omod",
+      "version": "2.3.0",
+      "sha256": "4d65f3a95c471700de5a4b6d29d349c9f92b28a32abd4262849afc8a76268b7a"
+    },
+    "episodes": {
+      "filename": "episodes-2.0.0.omod",
+      "version": "2.0.0",
+      "sha256": "c7106384c8089394e3481d3d099bd592319ba420e3de58cfa479d387eb9eaefd"
+    },
+    "event": {
+      "filename": "event-2.10.0.omod",
+      "version": "2.10.0",
+      "sha256": "1cb77770e4777b03b45af2683014b5fe4f4753a208027c588bdc41904e6379fb"
+    },
+    "fhir-cdss-int": {
+      "filename": "fhir-cdss-int-2.0.0.omod",
+      "version": "2.0.0",
+      "sha256": "079b9ec0afcb8008341fcc6bcb3b9794bb8f20b7b2b4de055970752b9042ff8f"
+    },
+    "fhir-ts-services-int": {
+      "filename": "fhir-ts-services-int-3.0.0.omod",
+      "version": "3.0.0",
+      "sha256": "2a5209bdf937cfb9b9a1d93fbafa699b629407387991bf10dcf828f4883c173c"
+    },
+    "fhir2": {
+      "filename": "fhir2-2.5.1.omod",
+      "version": "2.5.1",
+      "sha256": "67ae02f39e921017a005c7627bff7acf4a7ababa89ba6b3f2467afc38c89c0bf"
+    },
+    "fhir2addlextension": {
+      "filename": "fhir2addlextension-1.0.0.omod",
+      "version": "1.0.0",
+      "sha256": "56ce88f75c926f612d97d5974f048b500237a10fadad3c595d2b42d55ad7011c"
+    },
+    "fhir2Extension": {
+      "filename": "fhir2Extension-2.1.0.omod",
+      "version": "2.1.0",
+      "sha256": "853c67cd4562c33a0f5f1359919418ba6dd5a54ac7b212b9519f1aa750c7a536"
+    },
+    "htmlwidgets": {
+      "filename": "htmlwidgets-1.11.0.omod",
+      "version": "1.11.0",
+      "sha256": "5817cf7e21e445b091f7f7369abe643da05405685a91ab1d45e15c69b24bf2d8"
+    },
+    "idgen": {
+      "filename": "idgen-4.14.0.omod",
+      "version": "4.14.0",
+      "sha256": "7111975449bd8571f6ad65ea3cc85790c02eab132e44a8c01dcd844d34ea1c54"
+    },
+    "idgen-webservices": {
+      "filename": "idgen-webservices-2.0.0.omod",
+      "version": "2.0.0",
+      "sha256": "e55fd2999390f78aacbbbb7299de6472bc07585102e5df24b181739841be906f"
+    },
+    "immunization": {
+      "filename": "immunization-1.0.0.omod",
+      "version": "1.0.0",
+      "sha256": "22bbee0394ab072b5bb60926dd5d56c39c7995709f92c971b5f95e82519b2670"
+    },
+    "initializer": {
+      "filename": "initializer-2.9.0.omod",
+      "version": "2.9.0",
+      "sha256": "d240295cf6ecbd2a599631a4086abc4582b7e77ec5784b29b9e891652eb2e622"
+    },
+    "legacyui": {
+      "filename": "legacyui-1.22.0.omod",
+      "version": "1.22.0",
+      "sha256": "7d5609c1538ad0491b55962462f488e1f90ed530c370d44077a5bb82cfe27714"
+    },
+    "medication-administration": {
+      "filename": "medication-administration-2.0.0.omod",
+      "version": "2.0.0",
+      "sha256": "e4acf5229ae74d452209d7a41ca2f8793c18cf2a66b1ffbef97927136cd74b02"
+    },
+    "metadatamapping": {
+      "filename": "metadatamapping-1.6.0.omod",
+      "version": "1.6.0",
+      "sha256": "0e4958ff84cdb3244ddda2054e29790a5fbb3c6aed1f84c0b08fc60d7f876649"
+    },
+    "metadatasharing": {
+      "filename": "metadatasharing-1.9.0.omod",
+      "version": "1.9.0",
+      "sha256": "cc3871b9e2d303093be257c8aa54356e4e116cdea015b103cf4817bcfb40712e"
+    },
+    "openconceptlab": {
+      "filename": "openconceptlab-2.3.0.omod",
+      "version": "2.3.0",
+      "sha256": "adab8846fd09483eea78258652cbf82e61b2e8c2c1f0e887d3c6f577ad8b7689"
+    },
+    "elisatomfeedclient": {
+      "filename": "openelis-atomfeed-client-3.0.1-chile-2.omod",
+      "version": "3.0.1-chile-2",
+      "sha256": "7560582ab3d3cead9010838d6ee3229bf1374ba296e83dcc49bf54a8681ad1fa"
+    },
+    "openmrs-atomfeed": {
+      "filename": "openmrs-atomfeed-2.6.3.omod",
+      "version": "2.6.3",
+      "sha256": "060cedc4704dbd221fd7f2829ab46ab44d723b952412a24e4c885c41f92f62ef"
+    },
+    "operationtheater": {
+      "filename": "operationtheater-1.8.0.omod",
+      "version": "1.8.0",
+      "sha256": "f68a01f78c2db45cd4471b867f1dae910bacd25a44c34d2b00b5000c53d630db"
+    },
+    "owa": {
+      "filename": "owa-1.15.0.omod",
+      "version": "1.15.0",
+      "sha256": "49d70e2f50775187f36475c5298ef68e976609b4698c7e0c2256219b9baafa68"
+    },
+    "pacsquery": {
+      "filename": "pacsquery-1.4.0.omod",
+      "version": "1.4.0",
+      "sha256": "605cd47d57dae65a6efbf45929ea45bd2dc4df4a2f1707146b41ed49d35c53f5"
+    },
+    "providermanagement": {
+      "filename": "providermanagement-2.16.0.omod",
+      "version": "2.16.0",
+      "sha256": "0923bb4941f7611fa808e4e3a98a88878cbe939b4fe6a03ca119f8e780da1c61"
+    },
+    "reference-data": {
+      "filename": "reference-data-3.0.1-chile-2.omod",
+      "version": "3.0.1-chile-2",
+      "sha256": "86da346165df33ba70a7412735b1ad2cfc8c854f0a62dee87d171447f65c0781"
+    },
+    "reporting": {
+      "filename": "reporting-1.26.0.omod",
+      "version": "1.26.0",
+      "sha256": "9ff650c34a46beaecd3bfe7322e6cd482e41dcd94b04c7a13914f4be1c64f94d"
+    },
+    "reportingcompatibility": {
+      "filename": "reportingcompatibility-2.0.9.omod",
+      "version": "2.0.9",
+      "sha256": "fd11231256c3e48d0b8044dea9c342132e098966b0c243cadbef1a28bf08e9e8"
+    },
+    "reportingrest": {
+      "filename": "reportingrest-1.14.0.omod",
+      "version": "1.14.0",
+      "sha256": "c12f978c96db36847c0a36780516e0376fabf179502d03fd5d6ef399571553fa"
+    },
+    "rulesengine": {
+      "filename": "rulesengine-2.0.0.omod",
+      "version": "2.0.0",
+      "sha256": "43bb2c06e7b84c39911c7f0e32de28070c040f29748c2536dfce200521934665"
+    },
+    "serialization.xstream": {
+      "filename": "serialization.xstream-0.2.16.omod",
+      "version": "0.2.16",
+      "sha256": "972f5f0a7e79b6297819dd9dd152c4731dab2e5512db33a67f99b4a9dda15063"
+    },
+    "teleconsultation": {
+      "filename": "teleconsultation-2.0.0.omod",
+      "version": "2.0.0",
+      "sha256": "e122b780f4be4d56472c52c5300b420e52fbbe64ce994f6fbdd55c3ec7513afc"
+    },
+    "uicommons": {
+      "filename": "uicommons-2.25.0.omod",
+      "version": "2.25.0",
+      "sha256": "77f858a92a8af3b093e2d5d0021ddfbac4d440fb83468a66a82a52a93bdb5c79"
+    },
+    "uiframework": {
+      "filename": "uiframework-3.24.0.omod",
+      "version": "3.24.0",
+      "sha256": "83ae5f7e2fd680f5a49f2581408a587f44b41f5ba1705a8973a6df31cc8b1ccc"
+    },
+    "uilibrary": {
+      "filename": "uilibrary-2.0.7.omod",
+      "version": "2.0.7",
+      "sha256": "7e6d23b1369cba21d3450b3451a4da60e250ac7b030f396d386f7b139c3e7576"
+    },
+    "webservices.rest": {
+      "filename": "webservices.rest-2.50.0.omod",
+      "version": "2.50.0.a9565c",
+      "sha256": "627d6cbff5eccb96f99d33f4fca3c2dfc1ecd406db4951d49e7654d0c7a7b2d6"
+    }
+  },
+  "sources": {
+    "next": {
+      "repository": "HCSBA-bahmni/bahmni-nextjs-hcsba",
+      "git": "fafecb086530f84060c84373059e434bd9dd9902",
+      "deliveryInput": "mpi-pendientes-996d63ba4e3e2620"
+    },
+    "eis": {
+      "repository": "HCSBA-bahmni/openmrs-module-eis-identity-hcsba",
+      "git": "078ad1c45b0d187efc43bbebce3c50812ece4d75"
+    },
+    "atomfeed": {
+      "repository": "HCSBA-bahmni/bahmni_mediator_to_ips_latam",
+      "git": "40d1d48622eabb55b4ca0fad5f2a478ba3525690"
+    },
+    "ipd": {
+      "repository": "HCSBA-bahmni/openmrs-module-ipd",
+      "git": "93fadf19d67e3ec997d89140e360bf86ffd265be"
+    },
+    "bahmniCore": {
+      "repository": "Lopior2/bahmni-core-chile",
+      "git": "90a431e662ab7a9d5179a1b081cbb8eb36901b7f"
+    }
+  }
+}

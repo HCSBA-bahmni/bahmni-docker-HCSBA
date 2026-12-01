@@ -1,0 +1,4 @@
+services:
+  bahmni-next-web:
+    image: hcsba/bahmni-next-web:openmrs26-pre.2
+    pull_policy: never

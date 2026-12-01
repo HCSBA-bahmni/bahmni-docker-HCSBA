@@ -1,0 +1,18 @@
+services:
+  openmrs:
+    image: hcsba/openmrs-26-lab:pre-r10
+    pull_policy: never
+    environment:
+      DB_HOST: ${HIS_OPENMRS_DB_HOST:?indique el host efectivo de OpenMRS}
+      DB_DATABASE: ${HIS_OPENMRS_DB_NAME:?indique la base efectiva de OpenMRS}
+      DB_USERNAME: ${HIS_OPENMRS_DB_USER:?indique el usuario efectivo de OpenMRS}
+      DB_PASSWORD: ${HIS_OPENMRS_DB_PASSWORD:?indique la clave efectiva de OpenMRS}
+      DB_AUTO_UPDATE: ${HIS_OPENMRS_AUTO_UPDATE:?indique true o false según la fase}
+      OMRS_AUTO_UPDATE_DATABASE: ${HIS_OPENMRS_AUTO_UPDATE:?indique true o false según la fase}
+      OMRS_CREATE_TABLES: "false"
+    volumes:
+      - type: bind
+        source: ${HIS_OPENMRS_MODULES_DIR:?indique el directorio de módulos de la fase}
+        target: /openmrs/data/modules
+        bind:
+          create_host_path: false

@@ -1,0 +1,13 @@
+FROM openmrs/openmrs-core:2.6.15@sha256:af2a5f613375ee494d3ac1daaaa54772661fa476c015b496dc2be8fa5c008e6e AS platform
+FROM bahmni/openmrs:2.0.1@sha256:120cdc16451a516cc764809251a59972f95dad0d2746d3f3894a3249610128c1
+LABEL org.opencontainers.image.revision="90a431e66" \
+      org.opencontainers.image.description="HCSBA local compatibility lab with Bahmni Core Chile"
+RUN test -f /openmrs/data/modules/bahmnicore-3.0.1.omod \
+    && test -f /openmrs/data/modules/reference-data-3.0.1.omod \
+    && test -f /openmrs/data/modules/openelis-atomfeed-client-3.0.1.omod \
+    && rm /openmrs/data/modules/bahmnicore-3.0.1.omod \
+          /openmrs/data/modules/reference-data-3.0.1.omod \
+          /openmrs/data/modules/openelis-atomfeed-client-3.0.1.omod
+COPY bahmnicore-3.0.1-chile-2.omod reference-data-3.0.1-chile-2.omod openelis-atomfeed-client-3.0.1-chile-2.omod /openmrs/data/modules/
+COPY --from=platform /openmrs/distribution/openmrs_core/openmrs.war /openmrs/distribution/openmrs_core/openmrs.war
+RUN jar tf /openmrs/distribution/openmrs_core/openmrs.war | grep -Fx 'WEB-INF/lib/openmrs-api-2.6.15.jar'
