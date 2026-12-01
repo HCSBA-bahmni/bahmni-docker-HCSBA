@@ -65,3 +65,5 @@ For detailed instructions and further information, please refer to the [Wiki Pag
 ## QA compartido del HIS HCSBA
 
 El paquete [his-qa-release](skills/his-qa-release/SKILL.md) incluye el flujo PRE/POST, referencias y plantillas para QA de desarrollos y entregas a `.225`. Consultar la [guía para contribuyentes](skills/his-qa-release/references/contributors.md) para instalar la skill completa y ejecutar el harness mantenido en `bahmni-nextjs-hcsba`. Conservar informes y datos de prueba en una carpeta privada fuera de Git.
+
+La [base de Odoo 20](bahmni-standard/odoo20/README.md) instala el ERP con los módulos Bahmni en un proyecto Compose independiente.

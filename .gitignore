@@ -23,3 +23,5 @@ bahmni-standard/ips-mediator/secrets/
 bahmni-standard/mpi-admission-gateway/private/
 bahmni-standard/production-225/tls/
 bahmni-standard/production-225/mpi/private/
+bahmni-standard/odoo20/.env
+bahmni-standard/odoo20/__pycache__/

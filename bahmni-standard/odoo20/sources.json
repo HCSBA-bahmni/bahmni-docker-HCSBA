@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/Lopior2/bahmni-odoo-modules-odoo20.git",
+  "revision": "6947f99ac66923194aa2b1d679866755141c1dc6",
+  "baseImage": "odoo@sha256:3de556969ca7916fe7d1a7fa3be2a49307a147c5fa1491bc2c57dcb0b950bea5",
+  "image": "hcsba/odoo20-lopior:6947f99"
+}

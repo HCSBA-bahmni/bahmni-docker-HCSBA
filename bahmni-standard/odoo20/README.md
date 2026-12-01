@@ -1,0 +1,30 @@
+# Odoo 20 como base para Bahmni HCSBA
+
+Esta receta instala Odoo 20 con los módulos Bahmni de Lopior, PostgreSQL 16 propio y una base inicial vacía. Se ejecuta como proyecto Compose `hcsba-odoo20`, en paralelo con cualquier ERP anterior. Las fuentes de Odoo y su imagen base se fijan en [sources.json](sources.json). PostgreSQL y nginx usan imágenes por digest en [compose.yml](compose.yml).
+
+## Instalación
+
+Se requiere Git, Python 3.10 o posterior y Docker Compose v2. Verificar el espacio disponible dentro del almacenamiento de Docker para las imágenes y los volúmenes de PostgreSQL y Odoo. Desde esta carpeta, copiar `.env.example` a `.env` y completar `ODOO20_DB_PASSWORD` y `ODOO20_ADMIN_PASSWORD` con dos claves distintas. Se recomiendan claves generadas de 36 bytes en formato Base64 URL seguro. En Linux, proteger `.env` con `chmod 600 .env`. El archivo se excluye de Git.
+
+```sh
+python3 build.py
+docker compose config --quiet
+docker compose up -d --wait --wait-timeout 180
+python3 verify.py
+```
+
+En Windows, usar `python` con los mismos scripts. El primer arranque crea `odoo`, instala los módulos Bahmni de ventas, compras, inventario e integración REST, instala `l10n_cl` y configura la cuenta inicial `admin`. Los reinicios reutilizan PostgreSQL y filestore. Cambiar la contraseña desde Odoo para rotarla y actualizar el valor privado que usa el verificador.
+
+`build.py` descarga la revisión exacta de Lopior y fija la imagen base antes de ejecutar el Dockerfile. Para repetir un despliegue con el mismo binario, conservar la imagen de la revisión aprobada con `docker save`, registrar su SHA-256 e ID de Docker y recuperarla con `docker load`. Una reconstrucción desde fuentes vuelve a resolver las dependencias que declare el Dockerfile de Lopior.
+
+## Acceso y reversión
+
+El proxy publica `http://127.0.0.1:18069/web/login` en el host. Para administración remota, abrir un túnel SSH hacia `127.0.0.1:18069` del servidor. Si el puerto local ya está ocupado, usar `ssh -N -L 18071:127.0.0.1:18069 usuario@servidor` y abrir `http://127.0.0.1:18071/web/login`. Se puede comprobar esa sesión con `python3 verify.py --port 18071 --env-file /ruta/privada/odoo20.env`.
+
+`docker compose stop` detiene esta instalación conservando sus volúmenes. Para retomar, ejecutar `docker compose up -d --wait`. Registrar previamente los IDs de los contenedores del Bahmni vigente para comprobar que la instalación paralela los conserva. Para trasladar esta instancia, conservar juntos un respaldo de PostgreSQL y el filestore.
+
+## Integración y migración de datos
+
+El paquete instala el receptor REST Bahmni. La conexión automática a OpenMRS requiere configurar Odoo Connect en una ventana coordinada. El piloto local probó el conector [de Lopior en `8f060d7`](https://github.com/Lopior2/openerp-atomfeed-service-odoo19/tree/8f060d7254668a68c06193f49f984fba89f17b2e) en modo REST y con una sola tarea de encuentros sintéticos. Antes de habilitar un consumidor en un ambiente compartido, verificar su cuenta técnica, catálogo, cursor inicial y cuáles eventos le corresponden. El cron de Odoo se deja deshabilitado en esta receta.
+
+Un cambio desde Odoo 16 requiere una migración de datos y validaciones específicas de catálogo, stock, caja y facturación. La configuración fiscal de cada instalación se completa después de instalar la base.

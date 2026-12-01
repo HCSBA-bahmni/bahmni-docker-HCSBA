@@ -1,0 +1,90 @@
+name: hcsba-odoo20
+
+x-logging: &logging
+  driver: local
+  options:
+    max-size: 10m
+    max-file: "3"
+
+x-odoo: &odoo
+  image: ${ODOO20_IMAGE:-hcsba/odoo20-lopior:6947f99}
+  pull_policy: never
+  logging: *logging
+  networks: [erp]
+  volumes:
+    - filestore:/var/lib/odoo
+
+x-odoo-environment: &odoo-environment
+  HOST: db
+  USER: odoo
+  PASSWORD: ${ODOO20_DB_PASSWORD:?configure la clave privada de PostgreSQL}
+  TZ: America/Santiago
+
+services:
+  db:
+    image: postgres@sha256:16bc17c64a573ef34162af9298258d1aec548232985b33ed7b1eac33ba35c229
+    logging: *logging
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ${ODOO20_DB_PASSWORD:?configure la clave privada de PostgreSQL}
+      POSTGRES_DB: postgres
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, odoo, -d, postgres]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    restart: unless-stopped
+    networks: [erp]
+
+  init:
+    <<: *odoo
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      <<: *odoo-environment
+      ODOO20_ADMIN_PASSWORD: ${ODOO20_ADMIN_PASSWORD:?configure la clave privada de admin}
+      ODOO20_COMPANY_NAME: ${ODOO20_COMPANY_NAME:-HCSBA}
+    entrypoint: [python3, /bootstrap.py]
+    volumes:
+      - filestore:/var/lib/odoo
+      - ./bootstrap.py:/bootstrap.py:ro
+
+  odoo:
+    <<: *odoo
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    environment: *odoo-environment
+    command: [odoo, -d, odoo, --no-database-list, --max-cron-threads=0, --proxy-mode]
+    healthcheck:
+      test: [CMD, python3, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:8069/web/login', timeout=4).close()"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+      start_period: 10s
+    restart: unless-stopped
+
+  proxy:
+    image: nginx@sha256:970364228b1e4f932abc22d321932816782cca8a20b85a77552a7cfe9acfb3b5
+    logging: *logging
+    depends_on:
+      odoo:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${ODOO20_PORT:-18069}:8080"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks: [erp, loopback]
+    restart: unless-stopped
+
+networks:
+  erp:
+    internal: true
+  loopback:
+
+volumes:
+  postgres:
+  filestore:
