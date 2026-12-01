@@ -1,0 +1,2 @@
+Uuid,Void/Retire,Fully specified name:es,Fully specified name:en,Description:es,Data class,Data type,_version:1,_order:1310
+c1fc0000-0000-4000-8000-000000000101,,"Receta SNRE, número",SNRE prescription number,"Número de la receta del SNRE con que se emitió una orden de medicamento (obs vinculada a la orden; la registra el módulo de receta SNRE)",Misc,Text,,

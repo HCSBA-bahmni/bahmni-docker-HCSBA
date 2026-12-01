@@ -12,4 +12,8 @@ Publicar [la extensión clínica](extension-clinical.json) en las configuracione
 
 El mediador requiere una cuenta OpenMRS de lectura, una clave FHIR del grupo Técnico de farmacia y un directorio privado persistente para el cursor. Aplicar `marcar` antes de la primera activación. Supervisar la cola y rotar la clave de Odoo antes de su vencimiento.
 
+El diccionario de OpenMRS debe incluir [Receta SNRE, número](metadata/concepts/receta_snre.csv). El componente lo consulta al mostrar «En Bahmni», incluso para indicaciones internas. El CSV conserva el UUID del concepto y puede aplicarse con Initializer.
+
+La clasificación TFC requiere la fuente `TFC`, un mapeo `SAME-AS` entre cada Drug existente y su presentación exacta, y un servicio terminológico FHIR de la misma edición que la tabla TFC del paquete. Validar principio activo, concentración y forma farmacéutica antes de aprobar cada mapeo. Conservar el UUID Drug de HCSBA para mantener el enlace utilizado en Farmacia.
+
 Para desactivar el flujo, quitar la extensión de las dos configuraciones, volver a la imagen Next anterior y detener el mediador. Mantener Odoo en una imagen con los módulos ya instalados mientras se conserven sus datos. Una reversión de PostgreSQL desde el respaldo de corte requiere reconciliar las escrituras posteriores.
