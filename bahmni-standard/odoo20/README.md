@@ -36,3 +36,11 @@ El corte conserva el puerto 8069 con HTTPS en la IP de desarrollo y dirige el vi
 `catalogo-odoo16.sql` exporta los productos identificados por UUID e `importar-catalogo.py` los traslada por el ORM de Odoo 20. El proceso preserva el código, el precio, la categoría y la unidad. Las tres plantillas de demostración de punto de venta sin UUID quedan en el respaldo. La receta exige productos con la unidad estándar y variantes únicas, condiciones observadas en este entorno.
 
 Antes de utilizar `corte-erp225.py`, preparar un `pg_dump` y un respaldo de filestore verificados, ejecutar la importación en modo de prueba, aplicar el traslado y revisar los conteos. El script recibe `--bahmni`, `--backup` y `--ca`. `prepare` valida Compose, nginx y Apache. `apply` cambia el ERP y verifica ambos accesos y la salud de Next.js. `rollback` restaura las configuraciones respaldadas y vuelve a iniciar el proyecto anterior si se necesita revertir el cambio.
+
+### Odoo Connect de catálogo
+
+`compose.atomfeed225.yml` agrega el conector de Lopior en Tomcat 10.1 a las otras dos composiciones. `preparar-atomfeed225.py` verifica el WAR de `8f060d7` por SHA-256 y prepara el archivo de configuración. La cuenta ya configurada de OpenMRS se toma de su `.env` privado. La cuenta técnica de Odoo se toma de `.atomfeed225/odoo-account.env` con los campos `LOGIN` y `PASSWORD`. Asignarle el acceso interno y el grupo `bahmni_api_feed.group_bahmni_integration`, que permite actualizar el catálogo. `.atomfeed225` alberga el WAR preparado y la configuración privada.
+
+Descargar `connector.war` de la [release privada HCSBA](https://github.com/HCSBA-bahmni/bahmni-docker-dev/releases/tag/odoo-connect-8f060d7-odoo20-catalogo).
+
+Arrancar primero el conector con `--initialize-only` para que Liquibase cree los diarios con las tareas detenidas. Comprobar que los cursores originales existen en los feeds de OpenMRS y copiar las tres posiciones a `markers` en la base de Odoo 20. Luego preparar el mismo WAR sin `--initialize-only` y recrear el conector. El empaquetado activa únicamente laboratorios, medicamentos y servicios vendibles. Los cursores y los fallos quedan en la base nueva. Al ejecutar una reversión, el script detiene también este conector.

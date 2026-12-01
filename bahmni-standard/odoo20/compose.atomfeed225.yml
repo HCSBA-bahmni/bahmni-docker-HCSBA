@@ -1,0 +1,17 @@
+services:
+  connector:
+    image: tomcat@sha256:ba25cb2539cdf65e3dc55c78b4c06b0281323e4181796c8511f24f431f6ad9b4
+    environment:
+      IS_ODOO_16: "true"
+      APP_PROPERTIES_FILE: file:/run/connector.properties
+      JAVA_OPTS: -Xms192m -Xmx512m
+    volumes:
+      - ./.atomfeed225/connector.war:/usr/local/tomcat/webapps/bahmni-erp-connect.war:ro
+      - ./.atomfeed225/connector.properties:/run/connector.properties:ro
+    networks: [erp, bahmni_proxy]
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: "3"
+    restart: unless-stopped

@@ -25,3 +25,5 @@ bahmni-standard/production-225/tls/
 bahmni-standard/production-225/mpi/private/
 bahmni-standard/odoo20/.env
 bahmni-standard/odoo20/__pycache__/
+bahmni-standard/odoo20/.atomfeed225/
+bahmni-standard/odoo20/.env.erp225

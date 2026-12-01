@@ -69,6 +69,11 @@ def main():
     target = (*base, '-f', 'compose.erp225.yml', '--env-file', '.env.erp225')
 
     def rollback():
+        connector = subprocess.check_output(['docker', 'ps', '-q', '--filter',
+                                             'label=com.docker.compose.project=hcsba-odoo20',
+                                             '--filter', 'label=com.docker.compose.service=connector'], text=True).strip()
+        if connector:
+            execute('docker', 'stop', *connector.splitlines())
         execute(*base, 'up', '-d', '--no-deps', 'proxy', cwd=root)
         replace_file(apache, original_proxy.read_text())
         replace_file(legacy_compose, original_compose.read_text())
